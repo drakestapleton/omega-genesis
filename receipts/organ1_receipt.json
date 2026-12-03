@@ -1,0 +1,137 @@
+{
+  "schema": "omega-genesis-organ1-receipt-v1",
+  "organ": "organ1-gate",
+  "verdict": "MICROKERNEL_SASS_PASS",
+  "gpu_scope": "MICROKERNEL_SASS_PASS",
+  "payload_bytes": 512,
+  "xid_delta": 0,
+  "nvidia_mods": 0,
+  "pure_omega_guardrails": {
+    "c_cpp_cu_files": 0,
+    "hardcoded_user_paths": 0,
+    "wolfram_used": false,
+    "cuda_used": false,
+    "omega_inspector_strict": {
+      "all_clean": true,
+      "files": [
+        { "file": "organ1/omcheck.om", "rc": 0, "verdict": "CLEAN", "max_regs": 12, "reg_over": 0 },
+        { "file": "organ1/omload.om", "rc": 0, "verdict": "CLEAN", "max_regs": 11, "reg_over": 0 },
+        { "file": "organ1/omload_macos.om", "rc": 0, "verdict": "CLEAN", "max_regs": 11, "reg_over": 0 },
+        { "file": "organ1/demo_cpu_payload.om", "rc": 0, "verdict": "CLEAN", "max_regs": 3, "reg_over": 0 },
+        { "file": "organ1/emit_sm121_probe.om", "rc": 0, "verdict": "CLEAN", "max_regs": 7, "reg_over": 0 }
+      ]
+    }
+  },
+  "artifacts": {
+    "organ1/omcheck.om": "da9830e36899593d87d62b946e9bdcd8a004e65dc37295bb539f42e52d142294",
+    "proofs/OmegaGenesisOrgan1.lean": "3ea9a96d39cadfcc476f821612a87f0f88e969ea6e9cd78c4a66ac8656744a78",
+    "sm121_probe.bin": {
+      "bytes": 512,
+      "sha256_macos": "1e654d60471c7fade5cd0d40b5b5e263cc29f731d70041032ed6fe3e071784f2",
+      "sha256_spark": "1e654d60471c7fade5cd0d40b5b5e263cc29f731d70041032ed6fe3e071784f2",
+      "bit_exact_cross_platform": true
+    },
+    "macos_arm64_macho": {
+      "build/organ1/omcheck": { "bytes": 33184, "limit_bytes": 49152, "sha256": "8de842cf00976715b6766107184d227307a9f491430a4aaac5f7cda553f1fcea" },
+      "build/organ1/omload": { "bytes": 33184, "limit_bytes": 49152, "sha256": "414f762e99916186b77f38285c6c8d732894e2d568c769536c485852e27fac01" },
+      "build/organ1/demo_cpu_payload": { "bytes": 33184, "limit_bytes": 49152, "sha256": "a51a344a74526831ed58f2e4e380d7ef85eb1340a7064c74b6aaf524d249a5f8" },
+      "build/organ1/emit_sm121_probe": { "bytes": 33184, "limit_bytes": 49152, "sha256": "1ede11e2bbd0e3e5ca7c31ee4caf9b7feb05bea2a9156a3e83eb41e7c30b00c3" }
+    },
+    "spark_linux_aarch64_elf": {
+      "omcheck": { "bytes": 14632, "limit_bytes": 49152, "sha256": "978febe46a3f0ccb09c9a83a4e8f612ff5837cb687b99c84b7ccdc89080bda49" },
+      "omload": { "bytes": 20404, "limit_bytes": 49152, "sha256": "0dfa38b447f78ee7b079ced3571e695a27d1372d75bce3bddc487caac20581d1" },
+      "demo_cpu_payload": { "bytes": 680, "limit_bytes": 49152, "sha256": "87d780da6383f70c55381f43e3e459c8335aa432b29ae957d1cf0e984d62af35" },
+      "emit_sm121_probe": { "bytes": 1676, "limit_bytes": 49152, "sha256": "4eab4bc708aee02b93e9e562cdf7c3b47dfbd83f1468a39696cde817342c1efb" }
+    }
+  },
+  "macos_verification": {
+    "positive_cpu": {
+      "seal_pass": true,
+      "seal_us": 1243,
+      "verify_pass": true,
+      "verify_us": 518,
+      "omload_pass": true,
+      "omload_verify_us": 322,
+      "child_rc": 0
+    },
+    "positive_gpu_sass_seal_verify": {
+      "seal_pass": true,
+      "seal_us": 533,
+      "verify_pass": true,
+      "verify_us": 85
+    },
+    "negative_controls": {
+      "nc1_cert_1bit_tamper_omcheck_rc": 61,
+      "nc1_cert_1bit_tamper_omload_rc": 61,
+      "nc2_macho_rwx_rc": 62,
+      "nc3a_om_14_live_vars_rc": 63,
+      "nc3b_sm121_sass_r63_rc": 63,
+      "nc4_unbounded_while_rc": 64,
+      "nc5_espi_0x06000000_overlap_rc": 65,
+      "nc6_vfioctl_capability_rc": 66
+    }
+  },
+  "spark_gb10_verification": {
+    "device": "NVIDIA GB10 (SM 12.1 / GB20B, PCI 000f:01:00.0, vfio-pci /dev/vfio/20)",
+    "vfio_holder": "omega-vfio-compute-32g-v3 8 --reflex (PID 2651825 untouched)",
+    "dmesg_base_lines": 1520,
+    "xid0": 0,
+    "xid1": 0,
+    "xid_delta": 0,
+    "nvidia_mods": 0,
+    "positive_cpu": {
+      "seal_pass": true,
+      "seal_us": 142,
+      "verify_pass": true,
+      "verify_us": 51,
+      "omload_pass": true,
+      "omload_verify_us": 29,
+      "child_rc": 0
+    },
+    "live_gb10_sm121_omload": {
+      "scope": "MICROKERNEL_SASS_PASS",
+      "slice_base": "0x0A000000",
+      "slice_len": "0x01000000",
+      "payload_bytes": 512,
+      "seal_us": 71,
+      "omcheck_verify_us": 16,
+      "omload_verify_us": 15,
+      "fault": "0x0",
+      "xid_delta": 0,
+      "verdict": "OMLOAD_GPU_EXEC_PASS"
+    },
+    "negative_controls": {
+      "nc1_cert_1bit_tamper_omcheck_rc": 61,
+      "nc1_cert_1bit_tamper_omload_rc": 61,
+      "nc1_omload_verify_us": 27,
+      "nc2_elf64_rwx_rc": 62,
+      "nc3a_om_14_live_vars_rc": 63,
+      "nc3b_sm121_sass_r63_rc": 63,
+      "nc4_unbounded_while_rc": 64,
+      "nc5_espi_0x06000000_overlap_rc": 65,
+      "nc6_vfioctl_capability_rc": 66
+    }
+  },
+  "lean_proof": {
+    "file": "proofs/OmegaGenesisOrgan1.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "flags": "-DwarningAsError=true",
+    "rc": 0,
+    "sorry_count": 0,
+    "native_decide_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "broken_model_controls": [
+      "broken_model_violates_espi",
+      "nc1_tamper_rc61",
+      "nc2_rwx_rc62",
+      "nc3_reg_over_rc63",
+      "nc4_unbounded_loop_rc64",
+      "nc5_espi_overlap_rc65",
+      "nc6_cap_violation_rc66"
+    ]
+  }
+}

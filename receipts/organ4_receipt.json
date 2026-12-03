@@ -1,0 +1,197 @@
+{
+  "schema": "omega-genesis-organ4-receipt-v1",
+  "organ": "organ4-rtl",
+  "verdict": "PASS",
+  "pure_omega_guardrails": {
+    "c_cpp_cu_files": 0,
+    "hardcoded_user_paths": 0,
+    "wolfram_used": false,
+    "cuda_used": false,
+    "omega_inspector_strict": {
+      "file": "organ4/omega_rtl.om",
+      "rc": 0,
+      "verdict": "CLEAN",
+      "functions": 107,
+      "max_regs": 12,
+      "reg_over": 0,
+      "decl_after_fn": 0,
+      "call_cycles": 0
+    }
+  },
+  "inputs_compiled": {
+    "goldilocks_mac_gen5": {
+      "path": "organ2/winners/goldilocks_mac_gen5.om",
+      "sha256": "593aedec4fe8dd6b2b140c6fba057c1ff2e072999576ee6b5aaee0253758ad9e"
+    },
+    "ternary_matmul_gen5": {
+      "path": "organ2/winners/ternary_matmul_gen5.om",
+      "sha256": "9507e8bac825d4f05c49697b2672557213915316ed1b036516220206009ac6a9"
+    },
+    "genesis_selfplay": {
+      "path": "organ2/genesis_selfplay.om",
+      "sha256": "39a1e91b9996383c867d82a913bca46d4c6de714976038ad8d21148564343962"
+    }
+  },
+  "artifacts": {
+    "organ4/omega_rtl.om": "9e72121c106908d1f1ac0a83db8e19bf978d87c422a300c11fe9d08f0d58b8a8",
+    "proofs/OmegaGenesisOrgan4.lean": "c7c9beece9fec91515f2b22abe82debed09f7629fcde1ff636cf200c4904951e",
+    "organ4/rtl/goldilocks_mac_poseidon2.v": "f91fcbac07f798593d28909ccb279e502c955cf4242a8158f0c40b5fa4a6806c",
+    "organ4/rtl/ternary_tile_4x4.v": "6aa432df66e188a5852a01640df9eb00e00b480aa628b9737c541eb880de5ff2",
+    "organ4/rtl/lyapunov_j_cmp.v": "3fa523955bfd8493544e9bc8753ee2989b15f5684de87b992c998046dab90e9a",
+    "organ4/rtl/tb_omega_genesis_100k.v": "235e0d3415cf431ed34d3bfc440cbe177aacb90c4fdf40d1d2a98786f41052de",
+    "build/organ4/omega_rtl": "4f057f01e722d7ffd57a3c2c4c2f16317acba5c6a019e0c82a14b00b0f2d00da",
+    "build/organ4/omega_rtl.linux_a64": "6b1dec5fa0940de4b41808494e462c85c323ff03ea840ae14949d26a60f34193"
+  },
+  "modules": {
+    "goldilocks_mac_poseidon2": {
+      "rtl_file": "organ4/rtl/goldilocks_mac_poseidon2.v",
+      "ir_derived": {
+        "ir_nodes": 346,
+        "ir_gates": 57510,
+        "ir_lut6": 9314,
+        "ir_ff": 192,
+        "ir_dsp48": 100,
+        "ir_depth": 111,
+        "ir_latches": 0,
+        "acyclic": true
+      },
+      "verilator_5_054": {
+        "rc": 0,
+        "warnings": 0,
+        "errors": 0
+      },
+      "yosys_0_71": {
+        "rc": 0,
+        "dlatch_cells": 0,
+        "pre_techmap_mul_cells": 23,
+        "pre_techmap_sdff_cells": 3,
+        "post_techmap_total_cells": 649863,
+        "post_techmap_sdff_pn0": 192,
+        "post_techmap_and": 313915,
+        "post_techmap_or": 113448,
+        "post_techmap_xor": 205302,
+        "post_techmap_mux": 9408,
+        "post_techmap_not": 7598
+      }
+    },
+    "ternary_tile_4x4": {
+      "rtl_file": "organ4/rtl/ternary_tile_4x4.v",
+      "zero_dsp_verified": true,
+      "ir_derived": {
+        "ir_nodes": 365,
+        "ir_gates": 23776,
+        "ir_lut6": 7264,
+        "ir_ff": 256,
+        "ir_dsp48": 0,
+        "ir_depth": 21,
+        "ir_latches": 0,
+        "acyclic": true
+      },
+      "verilator_5_054": {
+        "rc": 0,
+        "warnings": 0,
+        "errors": 0
+      },
+      "yosys_0_71": {
+        "rc": 0,
+        "dlatch_cells": 0,
+        "pre_techmap_mul_cells": 0,
+        "pre_techmap_sdff_cells": 4,
+        "post_techmap_total_cells": 31344,
+        "post_techmap_sdff_pn0": 256,
+        "post_techmap_and": 8584,
+        "post_techmap_or": 7228,
+        "post_techmap_xor": 7516,
+        "post_techmap_mux": 5888,
+        "post_techmap_not": 1872
+      }
+    },
+    "lyapunov_j_cmp": {
+      "rtl_file": "organ4/rtl/lyapunov_j_cmp.v",
+      "zero_dsp_verified": true,
+      "ir_derived": {
+        "ir_nodes": 37,
+        "ir_gates": 1104,
+        "ir_lut6": 586,
+        "ir_ff": 65,
+        "ir_dsp48": 0,
+        "ir_depth": 8,
+        "ir_latches": 0,
+        "acyclic": true
+      },
+      "verilator_5_054": {
+        "rc": 0,
+        "warnings": 0,
+        "errors": 0
+      },
+      "yosys_0_71": {
+        "rc": 0,
+        "dlatch_cells": 0,
+        "pre_techmap_mul_cells": 0,
+        "pre_techmap_sdff_cells": 2,
+        "post_techmap_total_cells": 1327,
+        "post_techmap_sdff_pn0": 65,
+        "post_techmap_and": 307,
+        "post_techmap_or": 504,
+        "post_techmap_xor": 193,
+        "post_techmap_mux": 192,
+        "post_techmap_not": 66
+      }
+    }
+  },
+  "three_way_parity": {
+    "vectors": 100000,
+    "organ2_gen5_gold_digest": "0x1bfce1e3032663d2",
+    "organ2_gen5_tern_digest": "0xb856e6e994619275",
+    "parity_digest": "0x88d42fcff1e76779",
+    "organ2_native_binaries_match": true,
+    "omega_rtl_sim_100k": {
+      "rc": 0,
+      "sw_vs_rtl_mismatches": 0,
+      "nc1_broken_goldilocks_detected": true,
+      "nc2_broken_ternary_detected": true,
+      "nc3_broken_lyapunov_detected": true,
+      "nc4_injected_latch_detected": true
+    },
+    "iverilog_13_0_vvp": {
+      "command": "iverilog -g2005 -Wall",
+      "compile_rc": 0,
+      "warnings": 0,
+      "errors": 0,
+      "vvp_rc": 0,
+      "vectors": 100000,
+      "mismatches": 0,
+      "organ2_gen5_gold_digest": "0x1bfce1e3032663d2",
+      "organ2_gen5_tern_digest": "0xb856e6e994619275",
+      "parity_digest": "0x88d42fcff1e76779",
+      "verdict": "TB_OMEGA_GENESIS_100K_PASS"
+    }
+  },
+  "lean_proof": {
+    "file": "proofs/OmegaGenesisOrgan4.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "flags": "-DwarningAsError=true",
+    "rc": 0,
+    "sorry_count": 0,
+    "native_decide_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "broken_model_controls": [
+      "neg_ctrl_1_ir_latch (rc=81)",
+      "neg_ctrl_2_comb_cycle (rc=82)",
+      "neg_ctrl_3_ternary_dsp (rc=83)",
+      "neg_ctrl_4_yosys_mul (rc=83)",
+      "neg_ctrl_5_yosys_dlatch (rc=81)",
+      "neg_ctrl_6_sim_mismatch (rc=84)",
+      "neg_ctrl_7_verilator_warn (rc=85)",
+      "neg_ctrl_8_iverilog_warn (rc=85)",
+      "neg_ctrl_9_broken_gold_add",
+      "neg_ctrl_10_broken_tern_mux",
+      "neg_ctrl_11_broken_lyap_gate",
+      "broken_model_violates_zero_latch"
+    ]
+  }
+}

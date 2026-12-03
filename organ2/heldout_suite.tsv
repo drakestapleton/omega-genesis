@@ -1,0 +1,17 @@
+task_id	kernel	defect_sites	site_a_tok	site_b_tok	target_a_tok	target_b_tok	requires_bidir	description
+T01	goldilocks_mac	2	GOLD_SUB_NO_EPS	GOLD_CARRY_DROP	GOLD_SUB_EPS	GOLD_CARRY_ADD_EPS	1	Coupled borrow-epsilon and carry-epsilon reduction in 128-to-64 Goldilocks fold
+T02	goldilocks_mac	2	POSEIDON_MUL6	POSEIDON_NO_CANON	POSEIDON_CHAIN4	POSEIDON_CANON_IN	1	Poseidon2 x^7 4-mul addition chain coupled with input canonicalization
+T03	goldilocks_mac	2	SPLIT_LO_SHIFT	SPLIT_MID_MASK	SPLIT_LO_32	SPLIT_MID_CARRY	1	32-bit partial product lo-word packing coupled with mid-carry shift
+T04	goldilocks_mac	2	MAC_UNFOLDED_ADD	MAC_DOUBLE_CANON	MAC_FUSED_ADD	MAC_SINGLE_CANON	1	Fused Goldilocks MAC canonicalization avoiding redundant branch
+T05	ternary_matmul	2	TERN_EXPLICIT_MUL	TERN_NEG_MUL	TERN_MUX_ADD	TERN_MUX_SUB	1	Zero-multiplier ternary +1/-1 mux replacement across paired weight branches
+T06	ternary_matmul	2	TERN_ZERO_MUL	TERN_ACC_INIT	TERN_ZERO_SKIP	TERN_ACC_ZERO	1	Zero-weight skip coupled with accumulator initialization
+T07	ternary_matmul	2	TERN_ROW_LOOP	TERN_COL_LOOP	TERN_ROW_UNROLL	TERN_COL_UNROLL	1	4x4 tile unroll coupled across row and column index strides
+T08	ternary_matmul	2	TERN_SIGN_EXT	TERN_OVF_GUARD	TERN_SIGN_SAFE	TERN_WIDTH64	1	Signed 64-bit ternary dot-product sign preservation across accumulator pair
+T09	bitonic_codec	2	SORT_BUBBLE_OUT	SORT_BUBBLE_IN	BITONIC_STAGE1	BITONIC_STAGE2	1	Replace O(n^2) bubble outer/inner loops with 8-element bitonic stages 1-2
+T10	bitonic_codec	2	BITONIC_DIR_UP	BITONIC_DIR_DN	BITONIC_ASC4	BITONIC_DESC4	1	Coupled ascending/descending half-sequence comparators in bitonic stage 3
+T11	bitonic_codec	2	BITONIC_MERGE_A	BITONIC_MERGE_B	BITONIC_CMP4	BITONIC_CMP2_1	1	Final 8-element bitonic merge network stages 4-6 coupled comparator pairs
+T12	bitonic_codec	2	DELTA_RAW_STORE	VARINT_NO_CONT	DELTA_SUB_PREV	VARINT_CONT_BIT	1	Monotone delta subtraction coupled with LEB128 0x80 continuation bit
+T13	lyapunov_gate	2	J_SHIFT_BAD_C	J_SHIFT_BAD_T	J_SHIFT_32	J_SHIFT_20	1	Coupled pack_joint_j bit-shifts (comp_err<<32 | test_err<<20 | cost)
+T14	lyapunov_gate	2	ADMIT_LEQ_BUG	ADMIT_SKIP_TEST	ADMIT_STRICT_LT	ADMIT_ZERO_ERR	1	Strict Lyapunov descent coupled with zero-hallucination comp_err==0 && test_err==0 gate
+T15	om2_hygiene	2	LOOP_UNBOUNDED	REG_PRESSURE_18	LOOP_BOUNDED	REG_SPLIT_LE12	1	Finite loop bound insertion coupled with helper split for max_regs<=12
+T16	om2_hygiene	2	EAGER_IDX_EXPR	XOR_IN_GUARD	BOUNDED_IDX_VAR	EQ_ZERO_GUARD	1	Strict omega-inspector clean indexing coupled with non-xor branch guard

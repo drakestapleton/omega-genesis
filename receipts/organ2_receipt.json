@@ -1,0 +1,156 @@
+{
+  "schema": "omega-genesis-organ2-receipt-v1",
+  "organ": "organ2-selfplay",
+  "verdict": "FULL_WORKLOAD_GPU_PASS",
+  "gpu_scope": "FULL_WORKLOAD_GPU_PASS",
+  "workload_kind": "gemm",
+  "payload_bytes": 524288,
+  "gemm_shape": "8192x64B_NVFP4_E2M1_OMMA_SF_SP_168128",
+  "xid_delta": 0,
+  "nvidia_mods": 0,
+  "pure_omega_guardrails": {
+    "c_cpp_cu_files": 0,
+    "hardcoded_user_paths": 0,
+    "wolfram_used": false,
+    "cuda_used": false,
+    "omega_inspector_strict": {
+      "all_clean": true,
+      "files_checked": 9,
+      "max_regs_ceiling": 10,
+      "reg_warn": 0,
+      "reg_over": 0
+    }
+  },
+  "artifacts": {
+    "organ2/heldout_suite.tsv": "8dc21b811ab06224b94a434dfa60c8c2062f240e5607f1e0c47e022b044b53a7",
+    "organ2/omega_lm0_gb10.om": "180cce308b30c999f329e1224869c6e267f96155d55cd2c0def153f5ea69723e",
+    "build/organ2/omega_lm0_gb10.linux_a64": {
+      "sha256_cross_macos": "0be667cfb5d134c5feaa112c59e36db666795a8017388fba90a574b6d6b16913",
+      "sha256_native_spark": "0be667cfb5d134c5feaa112c59e36db666795a8017388fba90a574b6d6b16913",
+      "bit_exact_cross_platform": true
+    },
+    "winners": {
+      "goldilocks_mac_gen5": {
+        "path": "organ2/winners/goldilocks_mac_gen5.om",
+        "golden_digest": "0x1bfce1e3032663d2",
+        "sha256": "593aedec4fe8dd6b2b140c6fba057c1ff2e072999576ee6b5aaee0253758ad9e"
+      },
+      "ternary_matmul_gen5": {
+        "path": "organ2/winners/ternary_matmul_gen5.om",
+        "golden_digest": "0xb856e6e994619275",
+        "sha256": "9507e8bac825d4f05c49697b2672557213915316ed1b036516220206009ac6a9"
+      },
+      "bitonic_codec_gen5": {
+        "path": "organ2/winners/bitonic_codec_gen5.om",
+        "golden_digest": "0x1c27eac6262f8cf0",
+        "sha256": "decff411ab0ef2c2e30b72c1a8967be8e7ac20e79392a08a638b746e48c77021"
+      }
+    }
+  },
+  "omega_lm0_cpu_selftest": {
+    "architecture": "bidirectional_masked_block_energy_transformer_V32_T16_D16",
+    "weights_digest": "0xb33d42c728412b88",
+    "energy_valid": -97,
+    "energy_defect": 74,
+    "bidir_acc_pct": 100,
+    "causal_acc_pct": 25,
+    "cand_batch": 16,
+    "verdict": "OMEGA_LM0_CPU_PASS"
+  },
+  "spark_gb10_sm121_full_workload": {
+    "device": "NVIDIA GB10 (SM 12.1 / GB20B, PCI 000f:01:00.0, vfio-pci /dev/vfio/20)",
+    "vfio_holder": "omega-vfio-compute-32g-v3 8 --reflex (PID 2651825 untouched)",
+    "scope": "FULL_WORKLOAD_GPU_PASS",
+    "workload_kind": "gemm",
+    "gemm_shape": "8192x64B_NVFP4_E2M1_OMMA_SF_SP_168128",
+    "slice_off": "0x000000000c000000",
+    "payload_bytes": 524288,
+    "tiles": 8192,
+    "sms": 48,
+    "warps": 384,
+    "dmesg_base_lines": 1520,
+    "xid0": 0,
+    "xid1": 0,
+    "xid_delta": 0,
+    "nvidia_mods": 0,
+    "stage_b_controls": {
+      "verdict": "PASS",
+      "gpu_vs_cpu_parity_diffs": 0,
+      "pos_f32_hex": "0x47ac0000",
+      "neg_f32_hex": "0xc7ac0000",
+      "zero_f32_hex": "0x00000000",
+      "sentinel": "0x04f4f403",
+      "batch_digest": "0x0f16e131383d6465",
+      "fault": "0x00000000"
+    },
+    "stage_c_sweeps": [
+      { "iters": 4096, "runs": 10, "total_tflops": 32.985, "min_tf": 847.992, "med_tf": 948.857, "peak_tf": 980.217, "best_dt_us": 3365, "fault": "0x00000000" },
+      { "iters": 8192, "runs": 10, "total_tflops": 65.970, "min_tf": 930.432, "med_tf": 966.926, "peak_tf": 970.558, "best_dt_us": 6797, "fault": "0x00000000" },
+      { "iters": 16384, "runs": 10, "total_tflops": 131.941, "min_tf": 949.917, "med_tf": 953.674, "peak_tf": 988.657, "best_dt_us": 13345, "fault": "0x00000000" }
+    ],
+    "peak_sm121_tflops": 988.657,
+    "med_sm121_tflops": 953.674,
+    "peak_pflops": 0.988,
+    "verdict": "OMEGA_LM0_GB10_PASS"
+  },
+  "selfplay_compiler_in_the_loop": {
+    "macos_arm64": {
+      "hallucinations_admitted": 0,
+      "monotone_J": true,
+      "heldout_gen0": 0,
+      "heldout_gen5": 11,
+      "heldout_total": 16,
+      "trajectories": [
+        { "gen": 0, "mode": "causal", "best_J": [34355, 35768, 35118], "sum_J": 105241, "heldout_solved": 0 },
+        { "gen": 1, "mode": "bidir", "best_J": [34239, 35768, 35118], "sum_J": 105125, "heldout_solved": 4 },
+        { "gen": 2, "mode": "bidir", "best_J": [34211, 35724, 35102], "sum_J": 105037, "heldout_solved": 6 },
+        { "gen": 3, "mode": "bidir", "best_J": [34191, 35724, 34771], "sum_J": 104686, "heldout_solved": 6 },
+        { "gen": 4, "mode": "bidir", "best_J": [34191, 35395, 34771], "sum_J": 104357, "heldout_solved": 7 },
+        { "gen": 5, "mode": "bidir", "best_J": [34191, 35395, 34771], "sum_J": 104357, "heldout_solved": 11 }
+      ],
+      "verdict": "ORGAN2_SELFPLAY_PASS"
+    },
+    "spark_linux_aarch64": {
+      "hallucinations_admitted": 0,
+      "monotone_J": true,
+      "heldout_gen0": 0,
+      "heldout_gen5": 12,
+      "heldout_total": 16,
+      "golden_digests_bit_exact_vs_macos": true,
+      "trajectories": [
+        { "gen": 0, "mode": "causal", "best_J": [4523, 4680, 4154], "sum_J": 13357, "heldout_solved": 0 },
+        { "gen": 1, "mode": "bidir", "best_J": [4523, 4680, 4154], "sum_J": 13357, "heldout_solved": 4 },
+        { "gen": 2, "mode": "bidir", "best_J": [4315, 4680, 4130], "sum_J": 13125, "heldout_solved": 6 },
+        { "gen": 3, "mode": "bidir", "best_J": [4203, 4680, 4130], "sum_J": 13013, "heldout_solved": 9 },
+        { "gen": 4, "mode": "bidir", "best_J": [4109, 4475, 4130], "sum_J": 12714, "heldout_solved": 8 },
+        { "gen": 5, "mode": "bidir", "best_J": [4109, 4475, 4114], "sum_J": 12698, "heldout_solved": 12 }
+      ],
+      "verdict": "ORGAN2_SELFPLAY_PASS"
+    }
+  },
+  "lean_proof": {
+    "file": "proofs/OmegaGenesisOrgan2.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "flags": "-DwarningAsError=true",
+    "rc": 0,
+    "sorry_count": 0,
+    "native_decide_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "broken_model_controls": [
+      "nc1",
+      "nc2",
+      "nc3",
+      "nc4",
+      "nc5",
+      "nc6",
+      "nc7",
+      "nc8",
+      "nc9",
+      "nc10"
+    ]
+  }
+}

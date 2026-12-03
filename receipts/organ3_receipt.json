@@ -1,0 +1,166 @@
+{
+  "schema": "omega-genesis-organ3-receipt-v1",
+  "organ": "organ3-mesh",
+  "verdict": "PASS",
+  "pure_omega_guardrails": {
+    "c_cpp_cu_files": 0,
+    "hardcoded_user_paths": 0,
+    "wolfram_used": false,
+    "cuda_used": false,
+    "omega_inspector_strict": {
+      "all_clean": true,
+      "files": [
+        { "file": "organ3/genesis_mesh_node.om", "rc": 0, "verdict": "CLEAN", "functions": 219, "max_regs": 12, "reg_over": 0 },
+        { "file": "organ3/genesis_mesh_node_macos.om", "rc": 0, "verdict": "CLEAN", "functions": 220, "max_regs": 12, "reg_over": 0 }
+      ]
+    }
+  },
+  "artifacts": {
+    "organ3/genesis_mesh_node.om": "4f163b172730352b8c68b47af0909146294a9b04df4cf2a92299cebcd6c93ac6",
+    "organ3/genesis_mesh_node_macos.om": "47af606930fc515047fb8f4334bff16161cde3812cc326788e7f0a3bc944d476",
+    "proofs/OmegaGenesisOrgan3.lean": "7b0b4694cce2e9caa3b79c9ab2cdba5f74e3f54659343b29cc9b0389e9568c1a",
+    "build/organ3/genesis_mesh_node_macos": {
+      "bytes": 165280,
+      "sha256": "7f4dd2e713ab9b30966cc07573791202a1118171d98e228bd28bca3b3f578017"
+    },
+    "build/organ3/genesis_mesh_node_linux_aarch64": {
+      "bytes": 125364,
+      "sha256_cross_macos": "84dfdd8b566a6c666a3a1a0c601965544d2eed435a6b31ae0de2ada520be5d20",
+      "sha256_native_spark": "84dfdd8b566a6c666a3a1a0c601965544d2eed435a6b31ae0de2ada520be5d20",
+      "sha256_native_pi5": "84dfdd8b566a6c666a3a1a0c601965544d2eed435a6b31ae0de2ada520be5d20",
+      "bit_exact_3_nodes": true
+    }
+  },
+  "omfhe_hes128": {
+    "scheme": "RLWE_BFV",
+    "claims_crypto_security": true,
+    "N": 4096,
+    "log2_Q": 108,
+    "hes_v1_1_max_log2_Q": 109,
+    "sigma": 3.2,
+    "secret_distribution": "ternary",
+    "plaintext_modulus_t": 257,
+    "depth": 2,
+    "dec_err": 0,
+    "blind_score_hex": "0xfa638f4b74d6bba0",
+    "noise_budget_bits_depth1": 69,
+    "noise_budget_bits_depth2": 51,
+    "negative_controls": {
+      "nc_wrong_sk_dec_err": 4075,
+      "nc_flip_ct_1bit_dec_err": 1
+    }
+  },
+  "omzk_fri_stark": {
+    "claims_crypto_security": true,
+    "base_field": "Goldilocks_2^64-2^32+1",
+    "field_bits": 64,
+    "extension_degree": 2,
+    "challenge_field": "F_{p^2}",
+    "blowup_factor": 16,
+    "fri_rounds": 9,
+    "fri_queries": 44,
+    "pow_grinding_bits": 16,
+    "conjectured_soundness_bits": 128,
+    "proven_johnson_bits": 104,
+    "proof_bytes": 279168,
+    "verify_rc": 0,
+    "verify_ms_limit": 150,
+    "selftest_timing": {
+      "macos_prove_us": 525677,
+      "macos_verify_us": 89140,
+      "macos_verify_ms": 89.14,
+      "spark_prove_us": 663984,
+      "spark_verify_us": 110479,
+      "spark_verify_ms": 110.48,
+      "pi5_prove_us": 846986,
+      "pi5_verify_us": 141645,
+      "pi5_verify_ms": 141.65
+    }
+  },
+  "omsc01_capsule_3node_parity": {
+    "path": "organ3/genesis_organ3.omp",
+    "bytes": 672,
+    "omh08_x0": "0xbf7f939f54ec4ab8",
+    "root_digest": "0x8cec1c6743344f60",
+    "sha256_macos": "d08340b36c69e32d5b509ce7ad6efd195c5e43d0c5b59a3dfa2dd63f3947fa5d",
+    "sha256_spark": "d08340b36c69e32d5b509ce7ad6efd195c5e43d0c5b59a3dfa2dd63f3947fa5d",
+    "sha256_pi5": "d08340b36c69e32d5b509ce7ad6efd195c5e43d0c5b59a3dfa2dd63f3947fa5d",
+    "bit_exact_3_nodes": true,
+    "omega_inspector_verify_capsule": {
+      "rc": 0,
+      "verdict": "PASS",
+      "tamper_1bit_byte20_rc": 61
+    }
+  },
+  "live_3node_lan_ombg01_udp_mesh": {
+    "coordinator_node": "Raspberry Pi 5 (aarch64, UDP :8850)",
+    "expect_packets": 5,
+    "admitted": 2,
+    "quarantined": 3,
+    "poisoned_admitted": 0,
+    "verdict": "OMBG01_COORD_DONE: PASS",
+    "honest_workers": [
+      {
+        "worker_id": 1,
+        "node": "DGX Spark GB10 (Linux AArch64)",
+        "part_file": "organ2/vault/partition_winners.tsv",
+        "kernel_id": 0,
+        "best_j": 4109,
+        "golden_digest": "0x1bfce1e3032663d2",
+        "udp_chunks": 274,
+        "stark_verify_us": 144041,
+        "stark_verify_ms": 144.041,
+        "status": "OMBG01_ADMITTED"
+      },
+      {
+        "worker_id": 2,
+        "node": "MacBook Apple Silicon (macOS ARM64 native Darwin UDP)",
+        "part_file": "organ2/vault/partition_winners.tsv",
+        "kernel_id": 0,
+        "best_j": 34191,
+        "golden_digest": "0x1bfce1e3032663d2",
+        "udp_chunks": 274,
+        "stark_verify_us": 142937,
+        "stark_verify_ms": 142.937,
+        "status": "OMBG01_ADMITTED"
+      }
+    ],
+    "byzantine_attacks": [
+      { "worker_id": 91, "origin": "Spark", "kind": "corrupt", "rc": 71, "status": "OMBG01_QUARANTINED" },
+      { "worker_id": 92, "origin": "MacBook", "kind": "forged-j", "rc": 72, "status": "OMBG01_QUARANTINED" },
+      { "worker_id": 93, "origin": "Spark", "kind": "stark-flip", "rc": 73, "status": "OMBG01_QUARANTINED" }
+    ],
+    "closed_loop_organ2_import": {
+      "vault_path": "organ3/admitted_remote_vault.tsv",
+      "remote_vault_imported_rows": 2,
+      "organ2_selfplay_verdict": "ORGAN2_SELFPLAY_PASS",
+      "hallucinations_admitted": 0,
+      "monotone_J": 1,
+      "heldout_gen0": 0,
+      "heldout_gen5": 11
+    }
+  },
+  "lean_proof": {
+    "file": "proofs/OmegaGenesisOrgan3.lean",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "flags": "-DwarningAsError=true",
+    "rc": 0,
+    "sorry_count": 0,
+    "native_decide_count": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "broken_model_controls": [
+      "nc1_rlwe_small_n",
+      "nc2_rlwe_log2q_exceeds_hes128",
+      "nc3_fri_base_field_rejected",
+      "nc4_fri_johnson_under_100b",
+      "nc5_capsule_tamper",
+      "nc6_byzantine_corrupt_udp_rc71",
+      "nc7_byzantine_forged_j_rc72",
+      "nc8_byzantine_stark_flip_rc73"
+    ]
+  }
+}
