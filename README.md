@@ -103,4 +103,4 @@ audit_metadata:
 
 ## License
 
-Licensed under **Apache-2.0 WITH LLVM-exception** (`LICENSE`). See `NOTICE` for Apache-2.0 Section 6 trade-name reservations.
+Licensed under the [MIT License](LICENSE). See [`NOTICE`](NOTICE) for scope and trade-name reservations.

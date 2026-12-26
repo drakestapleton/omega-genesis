@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT
 # OMEGA-GENESIS v1.0 Air-Gapped Stranger Verification Harness
 # Pure POSIX sh: zero gcc, zero clang, zero rustc, zero python3, zero network.
 set -eu

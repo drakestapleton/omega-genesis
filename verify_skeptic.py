@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT
 """OMEGA-GENESIS v1.0 Zero-Dependency Skeptic Audit Script (<3,000 ms).
 
 Independently audits repository purity, cryptographic/GPU/Lean receipt floors,
@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CANONICAL_LICENSE_SHA256 = (
-    "c4cdd93ac70fe25b664c71dff5380032ad3d6b0b4474c43ad4d0edf7c7881fb2"
+    "610fb442aefb71c9272d5b4b2cf484107e033c31d0c9fb7607cb2ec59e97f6cb"
 )
 
 
@@ -76,7 +76,7 @@ def main() -> int:
                 if user_pat.search(txt):
                     raise AssertionError(f"Hardcoded user path in {p.relative_to(ROOT)}")
 
-    # 2. Canonical Apache-2.0 WITH LLVM-exception LICENSE & NOTICE
+    # 2. Canonical MIT LICENSE & NOTICE
     lic_sha = sha256_file(ROOT / "LICENSE")
     if lic_sha != CANONICAL_LICENSE_SHA256:
         raise AssertionError(f"LICENSE SHA-256 mismatch: {lic_sha}")
