@@ -79,9 +79,9 @@ Verified air-gapped stranger runs:
 
 ## Repository Links & Receipts
 
-- **Interplane Forge (Canonical):** [omega-genesis.git](https://interplane.io/drakestapleton/omega-genesis.git/info/refs)
+- **Source:** [omega-genesis.git](https://github.com/drakestapleton/omega-genesis.git)
 - **GitHub Mirror:** [drakestapleton/omega-genesis](https://github.com/drakestapleton/omega-genesis)
-- **Omega Compiler (`omega-mv`):** [interplane.io/drakestapleton/omega-mv](https://interplane.io/drakestapleton/omega-mv)
+- **Omega Compiler (`omega-mv`):** [https://github.com/drakestapleton/omega-mv](https://github.com/drakestapleton/omega-mv)
 - **Master Receipt:** [receipts/genesis_master_receipt.md](receipts/genesis_master_receipt.md)
 - **Organ Receipts:** [organ1](receipts/organ1_receipt.json) · [organ2](receipts/organ2_receipt.json) · [organ3](receipts/organ3_receipt.json) · [organ4](receipts/organ4_receipt.json)
 
